@@ -1,0 +1,10 @@
+{
+	"autodeskProduct":	"Fusion360",
+	"type":	"script",
+	"author":	"",
+	"description":	{
+		"":	"Build the YUBI gripper DM-J4310 / OpenArm 2.0 conversion from src/recipe.json"
+	},
+	"supportedOS":	"windows|mac",
+	"editEnabled":	true
+}

@@ -1,0 +1,15 @@
+== interference
+interference pairs: 30 | expected: {'bolt in tapped hole': 15, 'press-fit insert (same as original CASE)': 3, 'zero-clearance fit (coincident faces)': 12} | UNEXPECTED: 0
+== camera view
+   finger opening  0 deg: 4 differing px ; non-original parts in view: ['SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12']
+   finger opening 10 deg: 5 differing px ; non-original parts in view: ['SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12']
+   finger opening 20 deg: 5 differing px ; non-original parts in view: ['SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12']
+   finger opening 30 deg: 4 differing px ; non-original parts in view: ['SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12']
+   finger opening 39 deg: 5 differing px ; non-original parts in view: ['SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12']
+camera view: 23 differing px of 3180800 ray-cast px (0.00072 %), FOV 200.0 deg; new parts ever visible: ['SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12']
+== wrist sweep
+   stock OpenArm gripper: min clearance 0.00 mm at J6=-45 J7=-90 ; poses below 0.95 mm: [(0.0, -45, -90, 'STOCK', 'FOREARM:J6-J7_cover'), (0.0, -45, 90, 'STOCK', 'FOREARM:J6-J7_cover'), (0.11, -44, -90, 'STOCK', 'FOREARM:J6-J7_cover'), (0.11, -44, 90, 'STOCK', 'FOREARM:J6-J7_cover'), (0.65, -43, -90, 'STOCK', 'FOREARM:J6-J7_cover'), (0.65, -43, 90, 'STOCK', 'FOREARM:J6-J7_cover'), (0.7, -42, 90, 'STOCK', 'FOREARM:CBE3-6_simplified'), (0.71, -41, 90, 'STOCK', 'FOREARM:CBE3-6_simplified'), (0.73, -40, 90, 'STOCK', 'FOREARM:CBE3-6_simplified'), (0.76, -38, 90, 'STOCK', 'FOREARM:CBE3-6_simplified'), (0.84, -35, 90, 'STOCK', 'FOREARM:CBE3-6_simplified')]
+   YUBI-DM (as designed) on right arm: min clearance 0.00 mm at J6=-45 J7=-90 ; poses below 0.95 mm: [(0.0, -45, -90, 'LINK', 'FOREARM:J6-J7_cover'), (0.0, -45, 90, 'LINK', 'FOREARM:J6-J7_cover'), (0.14, -44, -90, 'LINK', 'FOREARM:J6-J7_cover'), (0.14, -44, 90, 'LINK', 'FOREARM:J6-J7_cover'), (0.68, -43, -90, 'LINK', 'FOREARM:J6-J7_cover'), (0.68, -43, 90, 'LINK', 'FOREARM:J6-J7_cover')]
+   YUBI-DM mirrored on right arm (= as designed on left arm): min clearance 0.00 mm at J6=-45 J7=-90 ; poses below 0.95 mm: [(0.0, -45, -90, 'LINK', 'FOREARM:J6-J7_cover'), (0.0, -45, 90, 'LINK', 'FOREARM:J6-J7_cover'), (0.14, -44, -90, 'LINK', 'FOREARM:J6-J7_cover'), (0.14, -44, 90, 'LINK', 'FOREARM:J6-J7_cover'), (0.68, -43, -90, 'LINK', 'FOREARM:J6-J7_cover'), (0.68, -43, 90, 'LINK', 'FOREARM:J6-J7_cover')]
+
+[exited with code 0]

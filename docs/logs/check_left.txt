@@ -1,0 +1,25 @@
+mirrored 3rd gear: extra rotation for mesh with the L gear: zero-overlap window (np.float64(6.0), np.float64(6.0)) -> use 6.00 deg
+L2 interference (mirrored set vs unmirrored parts and left wrist):
+    (17.279, 'JB2_m', 'CBE3-10', 'ctx055', 'end-efector_J7_joint_B_4310')
+    (15.119, 'JB3_m', 'CBE3-10', 'ctx055', 'end-efector_J7_joint_B_4310')
+    (15.119, 'JB1_m', 'CBE3-10', 'ctx055', 'end-efector_J7_joint_B_4310')
+    (4.618, 'NAUO30', 'SB-264040', 'CASE_DM_m', 'CASE_DM4310')
+    (4.618, 'NAUO29', 'SB-264040', 'CASE_DM_m', 'CASE_DM4310')
+    (4.618, 'NAUO28', 'SB-264040', 'CASE_DM_m', 'CASE_DM4310')
+    (0.22, 'NAUO5', 'MTA05-13ZZ DBS', 'CASE_DM_m', 'CASE_DM4310')
+    (0.083, 'CASE_DM_m', 'CASE_DM4310', 'BRG_R', 'MTA05-13ZZ DBS')
+closest fixed kept parts to mirrored rotating parts: [(0.5, 'GEAR3_m', 'UPPER PLATE_CAMERA BKT'), (2.107, 'GEAR3_m', 'SB-264040'), (3.007, 'GEAR3_m', 'CB2.5-15'), (5.971, 'KEY3_m', 'UPPER PLATE_CAMERA BKT')]
+L1: as-designed parts, left wrist
+   finger opening  0 deg: 4 differing px ; non-original parts in view: ['SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12']
+   finger opening 10 deg: 5 differing px ; non-original parts in view: ['SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12']
+   finger opening 20 deg: 5 differing px ; non-original parts in view: ['SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12']
+   finger opening 30 deg: 4 differing px ; non-original parts in view: ['SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12']
+   finger opening 39 deg: 5 differing px ; non-original parts in view: ['SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12']
+camera view: 23 differing px of 3180800 ray-cast px (0.00072 %), FOV 200.0 deg; new parts ever visible: ['SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12']
+L2: CASE_L/LINK_L set, left wrist
+   finger opening  0 deg: 4 differing px ; non-original parts in view: ['SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12']
+   finger opening 10 deg: 5 differing px ; non-original parts in view: ['SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12']
+   finger opening 20 deg: 5 differing px ; non-original parts in view: ['SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12']
+   finger opening 30 deg: 4 differing px ; non-original parts in view: ['SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12']
+   finger opening 39 deg: 5 differing px ; non-original parts in view: ['SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12']
+camera view: 23 differing px of 3180800 ray-cast px (0.00072 %), FOV 200.0 deg; new parts ever visible: ['SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12']
