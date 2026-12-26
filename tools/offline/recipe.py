@@ -16,7 +16,7 @@ P = dict(
     Mx=-15.9, Mz=98.5 - 29.986,
     y_bot=6.5, y_floor=10.5, y_case_top=28.5,
     y_rotor=7.5, y_hub_top=12.0,
-    y_link0=29.0, t_link=6.5, r_link=29.0, z_tongue_end=-15.8, r_cbore_stator=3.25,
+    y_link0=29.0, t_link=6.5, r_link=29.0, r_link_fillet=2.0, r_dogbone=1.6, z_tongue_end=-15.8, r_cbore_stator=3.25,
     r_motor=28.5, r_well_lo=18.5, r_well_hi=16.6, y_well_cham0=17.6, y_well_cham1=19.5,
     bolt_ang0=56.5, rotor_ang0=26.5, gear_phase=33.5, gear_drop=1.5,
     neck_hw=7.475, neck_len=41.0,
@@ -96,8 +96,20 @@ def build_recipe():
     link = [
         {"op": "new", "kind": "circle_clip_y", "x": M[0], "z": M[1], "r": p["r_link"], "zmax": p["z_up_rear"], "y0": l0, "y1": l1, "note": "motor-side disc with a flat front (0.17 behind the UPPER PLATE rear face)"},
         {"op": "join", "kind": "rect_y", "x0": -hw, "z0": zt, "x1": hw, "z1": M[1] - 12.0, "y0": l0, "y1": l1, "note": "straight tongue, 15 wide (sits in the channel of joint_B)"},
-        {"op": "cut", "kind": "rect_y", "x0": -80.0, "z0": p["z_ear"], "x1": p["x_ear"], "z1": 140.0, "y0": l0 - 1, "y1": l1 + 1, "note": "notch for the UPPER PLATE rear ear"},
     ]
+    # inside corners where the tongue meets the disc: fillet r_fillet (a filler polygon, then a tangent circular cut)
+    R, rf = p["r_link"], p["r_link_fillet"]
+    for sgn in (1.0, -1.0):
+        xl = sgn * hw
+        cx = xl + sgn * rf
+        cz = M[1] - math.sqrt((R + rf) ** 2 - (cx - M[0]) ** 2)
+        p0 = (xl, M[1] - math.sqrt(R ** 2 - (xl - M[0]) ** 2))
+        t1 = (xl, cz)
+        t2 = (M[0] + (cx - M[0]) * R / (R + rf), M[1] + (cz - M[1]) * R / (R + rf))
+        link.append({"op": "join", "kind": "poly_y", "pts": [list(p0), list(t1), [cx, cz], list(t2)], "y0": l0, "y1": l1, "note": "corner filler, tongue to disc"})
+        link.append(cy("cut", cx, cz, rf, l0 - 0.1, l1 + 0.1, "inside corner fillet R%g" % rf))
+    link.append({"op": "cut", "kind": "rect_y", "x0": -80.0, "z0": p["z_ear"], "x1": p["x_ear"], "z1": 140.0, "y0": l0 - 1, "y1": l1 + 1, "note": "notch for the UPPER PLATE rear ear"})
+    link.append(cy("cut", p["x_ear"], p["z_ear"], p["r_dogbone"], l0 - 0.1, l1 + 0.1, "corner relief (dog-bone) so the milled notch clears the ear corner"))
     for dz in (-10.0, 0.0, 10.0):
         link.append(cy("cut", 0.0, dz, 1.7, l0 - 0.1, l1 + 0.1, "joint_B bolt (CBE3-10)"))
         link.append(cy("cut", 0.0, dz, 3.25, l1 - 3.5, l1 + 0.1, "counterbore"))

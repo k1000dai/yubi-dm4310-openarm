@@ -46,6 +46,7 @@ Toyota の [YUBI グリッパー](https://github.com/Toyota/yubi-hw) を、Dynam
 ## ドキュメント
 
 - [docs/ORDER_LIST.md](docs/ORDER_LIST.md) — 既存の YUBI と OpenArm を持っている場合の追加発注リスト ([CSV](docs/order_misumi.csv))
+- [docs/QUOTES.md](docs/QUOTES.md) — 製作部品の見積もり (JLCCNC / JLC3DP、2026-12-26)
 - [docs/ASSEMBLY.md](docs/ASSEMBLY.md) — 組立手順
 - [docs/DESIGN.md](docs/DESIGN.md) — 座標系、寸法、インターフェース、各部品の穴位置
 - [docs/VERIFICATION.md](docs/VERIFICATION.md) — 検証方法と結果

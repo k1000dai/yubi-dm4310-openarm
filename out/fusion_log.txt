@@ -1,4 +1,4 @@
-yubi_dm_build started 2026-12-26 13:47:17
+yubi_dm_build started 2026-12-26 14:03:36
 Fusion 2706.1.17 ; new document created
    design intent before: 2
    design intent after : 2
@@ -9,7 +9,7 @@ Fusion 2706.1.17 ; new document created
 [2] MOTOR HUB_DM4310
    MOTOR HUB_DM4310: 19 ops, 0 failed, max volume deviation vs offline model 0.027 mm3, final volume 4435.43 mm3
 [3] LINK_J7
-   LINK_J7: 20 ops, 0 failed, max volume deviation vs offline model 0.000 mm3, final volume 15724.77 mm3
+   LINK_J7: 25 ops, 0 failed, max volume deviation vs offline model 0.000 mm3, final volume 15695.35 mm3
 [4] imports
    imported YUBI_kept_parts.step -> ['YUBI_kept_parts (unchanged, from Toyota yubi-hw):1']
    imported added_standard_parts.step -> ['added_standard_parts:1']
@@ -21,78 +21,78 @@ Fusion 2706.1.17 ; new document created
    bodies checked: 139 ; interfering pairs: 104
         37.596 mm3   PAD_t30_R/Body1   x   RUBBER SHEET_t30_R/Body1
         28.755 mm3   PAD_t20/Body1   x   RUBBER SHEET_t20/Body1
-        20.067 mm3   J7_C/Body1   x   DBSY4-6-5_simplified/Body1
-        19.264 mm3   J7_E/Body1   x   DBSY4-6-5_simplified (1)/Body1
+        20.067 mm3   J7_C/Body1   x   DBSY4-6-5_simplified (1)/Body1
+        19.264 mm3   J7_E/Body1   x   DBSY4-6-5_simplified/Body1
         17.279 mm3   CBE3-10 (1)/Body1   x   end-efector_J7_joint_B_4310/Body1
         15.119 mm3   CBE3-10/Body1   x   end-efector_J7_joint_B_4310/Body1
         15.119 mm3   CBE3-10 (2)/Body1   x   end-efector_J7_joint_B_4310/Body1
-        12.959 mm3   J7_A/Body1   x   CBE3-8_simplified (9)/Body1
-        12.959 mm3   J7_A/Body1   x   CBE3-8_simplified (16)/Body1
-        12.959 mm3   J7_A/Body1   x   CBE3-8_simplified (7)/Body1
         12.959 mm3   J7_A/Body1   x   CBE3-8_simplified (5)/Body1
+        12.959 mm3   J7_A/Body1   x   CBE3-8_simplified (2)/Body1
+        12.959 mm3   J7_A/Body1   x   CBE3-8_simplified (18)/Body1
+        12.959 mm3   J7_A/Body1   x   CBE3-8_simplified (6)/Body1
+        12.174 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (10)/Body1
+        12.174 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (13)/Body1
+        12.174 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (1)/Body1
         12.174 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (12)/Body1
-        12.174 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (2)/Body1
-        12.174 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (3)/Body1
-        12.174 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (5)/Body1
         10.217 mm3   GEAKB1.0-30-6-B-8N-QFC17-M3-LL (2)/Body1   x   GEAKB1.0-30-6-B-8N-QFC17-M3-LL (2)/Body2
         10.206 mm3   GEAKB1.0-30-6-B-8N-QFC17-M3-LL (1)/Body1   x   GEAKB1.0-30-6-B-8N-QFC17-M3-LL (1)/Body2
         10.201 mm3   GEAKB1.0-30-6-B-8N-QFC17-M3-LL/Body1   x   GEAKB1.0-30-6-B-8N-QFC17-M3-LL/Body2
-         9.719 mm3   CBSTNR3-8 (9)/Body1   x   DM-J4310-2EC V1.1/Body1
-         9.719 mm3   CBSTNR3-8 (10)/Body1   x   DM-J4310-2EC V1.1/Body1
          9.719 mm3   CBSTNR3-8 (8)/Body1   x   DM-J4310-2EC V1.1/Body1
-         9.719 mm3   CBSTNR3-8 (5)/Body1   x   DM-J4310-2EC V1.1/Body1
+         9.719 mm3   CBSTNR3-8 (9)/Body1   x   DM-J4310-2EC V1.1/Body1
          9.719 mm3   CBSTNR3-8 (7)/Body1   x   DM-J4310-2EC V1.1/Body1
+         9.719 mm3   CBSTNR3-8 (4)/Body1   x   DM-J4310-2EC V1.1/Body1
          9.719 mm3   CBSTNR3-8 (6)/Body1   x   DM-J4310-2EC V1.1/Body1
-         9.719 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (10)/Body1
-         9.719 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (14)/Body1
-         9.719 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (6)/Body1
-         9.719 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (16)/Body1
-         9.719 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (10)/Body1
-         9.719 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (7)/Body1
+         9.719 mm3   CBSTNR3-8 (5)/Body1   x   DM-J4310-2EC V1.1/Body1
+         9.719 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (9)/Body1
+         9.719 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (19)/Body1
+         9.719 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (3)/Body1
+         9.719 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (3)/Body1
          9.719 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (14)/Body1
+         9.719 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (16)/Body1
+         9.719 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (4)/Body1
+         9.719 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (5)/Body1
          9.719 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (15)/Body1
-         9.719 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (11)/Body1
-         9.287 mm3   CBE3-30 (1)/Body1   x   DM-J4310-2EC V1.1/Body1
-         9.287 mm3   CBE3-30/Body1   x   DM-J4310-2EC V1.1/Body1
-         9.287 mm3   CBE3-30 (2)/Body1   x   DM-J4310-2EC V1.1/Body1
          9.287 mm3   CBE3-30 (3)/Body1   x   DM-J4310-2EC V1.1/Body1
-         9.278 mm3   GEAKB1.0-30-6-B-8N-QFC17-M3-LL (1)/Body1   x   CBSTNR3-8 (2)/Body1
+         9.287 mm3   CBE3-30 (2)/Body1   x   DM-J4310-2EC V1.1/Body1
+         9.287 mm3   CBE3-30/Body1   x   DM-J4310-2EC V1.1/Body1
+         9.287 mm3   CBE3-30 (1)/Body1   x   DM-J4310-2EC V1.1/Body1
          9.278 mm3   GEAKB1.0-30-6-B-8N-QFC17-M3-LL (1)/Body1   x   CBSTNR3-8/Body1
+         9.278 mm3   GEAKB1.0-30-6-B-8N-QFC17-M3-LL (1)/Body1   x   CBSTNR3-8 (3)/Body1
          9.278 mm3   GEAKB1.0-30-6-B-8N-QFC17-M3-LL/Body1   x   CBSTNR3-8 (1)/Body1
-         9.278 mm3   GEAKB1.0-30-6-B-8N-QFC17-M3-LL/Body1   x   CBSTNR3-8 (3)/Body1
-         8.639 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (18)/Body1
-         8.639 mm3   CBSTNR3-8 (4)/Body1   x   DM-J4310-2EC V1.1/Body1
+         9.278 mm3   GEAKB1.0-30-6-B-8N-QFC17-M3-LL/Body1   x   CBSTNR3-8 (2)/Body1
+         8.639 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (16)/Body1
          8.639 mm3   CBSTNR3-8 (11)/Body1   x   DM-J4310-2EC V1.1/Body1
-         8.639 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (11)/Body1
-         7.559 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (12)/Body1
-         7.559 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (20)/Body1
-         7.559 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (15)/Body1
-         7.559 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified/Body1
+         8.639 mm3   CBSTNR3-8 (10)/Body1   x   DM-J4310-2EC V1.1/Body1
+         8.639 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (14)/Body1
          7.559 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (13)/Body1
-         7.559 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (19)/Body1
-         7.069 mm3   SB-264040 (2)/Body1   x   CB2.5-15/Body1
+         7.559 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (11)/Body1
+         7.559 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (15)/Body1
+         7.559 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (20)/Body1
+         7.559 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (10)/Body1
+         7.559 mm3   DM4310_simplified (1)/Body1   x   CBE3-8_simplified (17)/Body1
          7.069 mm3   SB-264040 (1)/Body1   x   CB2.5-15 (1)/Body1
-         7.069 mm3   SB-264040/Body1   x   CB2.5-15 (2)/Body1
-         6.480 mm3   J6_C/Body1   x   CBE3-6_simplified/Body1
-         6.480 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (6)/Body1
-         6.480 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (8)/Body1
+         7.069 mm3   SB-264040 (2)/Body1   x   CB2.5-15 (2)/Body1
+         7.069 mm3   SB-264040/Body1   x   CB2.5-15/Body1
+         6.480 mm3   J6_C/Body1   x   CBE3-6_simplified (6)/Body1
+         6.480 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (2)/Body1
          6.480 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (9)/Body1
-         6.480 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (4)/Body1
-         6.480 mm3   J6_C/Body1   x   CBE3-6_simplified (1)/Body1
-         6.480 mm3   J6_C/Body1   x   CBE3-6_simplified (13)/Body1
-         4.618 mm3   CASE_DM4310/CASE_DM4310   x   SB-264040 (1)/Body1
-         4.618 mm3   CASE_DM4310/CASE_DM4310   x   SB-264040/Body1
+         6.480 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (7)/Body1
+         6.480 mm3   DM4310_simplified/Body1   x   CBE3-6_simplified (8)/Body1
+         6.480 mm3   J6_C/Body1   x   CBE3-6_simplified (11)/Body1
+         6.480 mm3   J6_C/Body1   x   CBE3-6_simplified/Body1
          4.618 mm3   CASE_DM4310/CASE_DM4310   x   SB-264040 (2)/Body1
-         4.555 mm3   FINGER ATTACHMENT_L/Body1   x   CB2.5-10/Body1
+         4.618 mm3   CASE_DM4310/CASE_DM4310   x   SB-264040/Body1
+         4.618 mm3   CASE_DM4310/CASE_DM4310   x   SB-264040 (1)/Body1
+         4.555 mm3   FINGER ATTACHMENT_L/Body1   x   CB2.5-10 (2)/Body1
          4.555 mm3   FINGER ATTACHMENT_L/Body1   x   CB2.5-10 (3)/Body1
-         4.555 mm3   FINGER ATTACHMENT_R/Body1   x   CB2.5-10 (2)/Body1
+         4.555 mm3   FINGER ATTACHMENT_R/Body1   x   CB2.5-10/Body1
          4.555 mm3   FINGER ATTACHMENT_R/Body1   x   CB2.5-10 (1)/Body1
          4.430 mm3   UPPER PLATE_CAMERA BKT/Body1   x   SB-304550/Body1
          4.430 mm3   UPPER PLATE_CAMERA BKT/Body1   x   SB-304550 (1)/Body1
-         4.237 mm3   FINGER ATTACHMENT_L/Body1   x   CB2-6 (2)/Body1
+         4.237 mm3   FINGER ATTACHMENT_L/Body1   x   CB2-6 (1)/Body1
          4.237 mm3   FINGER ATTACHMENT_L/Body1   x   CB2-6/Body1
          4.237 mm3   FINGER ATTACHMENT_R/Body1   x   CB2-6 (3)/Body1
-         4.237 mm3   FINGER ATTACHMENT_R/Body1   x   CB2-6 (1)/Body1
+         4.237 mm3   FINGER ATTACHMENT_R/Body1   x   CB2-6 (2)/Body1
          2.378 mm3   UPPER PLATE_CAMERA BKT/Body1   x   CB2.5-6 (1)/Body1
          2.378 mm3   UPPER PLATE_CAMERA BKT/Body1   x   CB2.5-6/Body1
          0.616 mm3   USB CAMERA_ELP-USBFHD01M-L180/Body1   x   CB2.5-6/Body1
@@ -102,30 +102,30 @@ Fusion 2706.1.17 ; new document created
          0.220 mm3   CASE_DM4310/CASE_DM4310   x   MTA05-13ZZ DBS (3)/Body1
          0.218 mm3   GEAKB1.0-30-6-B-8N-QFC17-M3-LL/Body1   x   SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12 (1)/Body1
          0.145 mm3   SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12 (1)/Body1   x   WSSAB10-5-1 (3)/Body1
-         0.137 mm3   WSSAB10-5-1/Body1   x   SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12/Body1
+         0.137 mm3   WSSAB10-5-1 (1)/Body1   x   SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12/Body1
          0.122 mm3   WSSAB10-5-1 (2)/Body1   x   SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12 (1)/Body1
-         0.114 mm3   SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12/Body1   x   WSSAB10-5-1 (1)/Body1
-         0.089 mm3   CASE_DM4310/CASE_DM4310   x   CBSTNR3-8 (11)/Body1
+         0.114 mm3   SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12/Body1   x   WSSAB10-5-1/Body1
+         0.089 mm3   CASE_DM4310/CASE_DM4310   x   CBSTNR3-8 (10)/Body1
          0.080 mm3   J6_A/Body1   x   J6-J7_cover/Body1
          0.072 mm3   MOTOR HUB_DM4310/MOTOR HUB_DM4310   x   MTA05-13ZZ DBS (4)/Body1
          0.051 mm3   FINGER ATTACHMENT_R/Body1   x   SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12 (1)/Body1
          0.041 mm3   SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12 (1)/Body1   x   MTA05-13ZZ DBS (3)/Body1
          0.040 mm3   J6_B/Body1   x   J6-J7_cover/Body2
-         0.038 mm3   MTA05-13ZZ DBS/Body1   x   SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12 (1)/Body1
+         0.038 mm3   MTA05-13ZZ DBS (1)/Body1   x   SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12 (1)/Body1
          0.022 mm3   MOTOR HUB_DM4310/MOTOR HUB_DM4310   x   KEG3-8 (2)/Body1
          0.018 mm3   MOTOR HUB_DM4310/MOTOR HUB_DM4310   x   WSSAB10-5-1 (4)/Body1
          0.014 mm3   GEAKB1.0-30-6-B-8N-QFC17-M3-LL/Body1   x   GEAKB1.0-30-6-B-8N-QFC17-M3-LL (2)/Body1
-         0.007 mm3   KEG3-8/Body1   x   SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12 (1)/Body1
-         0.001 mm3   MR106ZZ1 _simplified (1)/Body1   x   SWSPS12-6-0.5_simplified (2)/Body1
-         0.001 mm3   MR106ZZ1 _simplified/Body1   x   SWSPS12-6-0.5_simplified (3)/Body1
-         0.000 mm3   J7_D/Body1   x   MR106ZZ1 _simplified (1)/Body1
+         0.007 mm3   KEG3-8 (1)/Body1   x   SSFRHQ8-20-F6-P5-T6-Q5-KC8-A12 (1)/Body1
+         0.001 mm3   MR106ZZ1 _simplified/Body1   x   SWSPS12-6-0.5_simplified/Body1
+         0.001 mm3   MR106ZZ1 _simplified (1)/Body1   x   SWSPS12-6-0.5_simplified (3)/Body1
          0.000 mm3   J7_D/Body1   x   MR106ZZ1 _simplified/Body1
-         0.000 mm3   DBSY4-6-5_simplified/Body1   x   MR106ZZ1 _simplified/Body1
-         0.000 mm3   SWSPS12-6-0.5_simplified (2)/Body1   x   DBSY4-6-5_simplified (1)/Body1
-         0.000 mm3   SWSPS12-6-0.5_simplified (1)/Body1   x   DBSY4-6-5_simplified (1)/Body1
+         0.000 mm3   J7_D/Body1   x   MR106ZZ1 _simplified (1)/Body1
+         0.000 mm3   DBSY4-6-5_simplified (1)/Body1   x   MR106ZZ1 _simplified (1)/Body1
+         0.000 mm3   SWSPS12-6-0.5_simplified/Body1   x   DBSY4-6-5_simplified/Body1
+         0.000 mm3   SWSPS12-6-0.5_simplified (2)/Body1   x   DBSY4-6-5_simplified/Body1
 [7] mirrored (left arm) parts
    CASE_DM4310_L : volume 36589.89 mm3 (mirror of the right-arm part about the centre plane X=0; hidden after export)
-   LINK_J7_L : volume 15724.77 mm3 (mirror of the right-arm part about the centre plane X=0; hidden after export)
+   LINK_J7_L : volume 15695.35 mm3 (mirror of the right-arm part about the centre plane X=0; hidden after export)
 [8] exports
    out/: CASE_DM4310.step, CASE_DM4310.stl, CASE_DM4310_L.step, CASE_DM4310_L.stl, LINK_J7.step, LINK_J7.stl, LINK_J7_L.step, LINK_J7_L.stl, MOTOR_HUB_DM4310.step, MOTOR_HUB_DM4310.stl, YUBI_Gripper_DM-J4310_OpenArm2.f3d, YUBI_Gripper_DM-J4310_OpenArm2_assembly.step, camera_view_check.png, fusion_log.txt, view_assy_bottom.png, view_assy_front.png, view_assy_iso.png, view_assy_rear_iso.png, view_assy_side.png, view_assy_top.png, view_geartrain_bottom.png, view_geartrain_front.png, view_geartrain_iso.png, view_geartrain_rear_iso.png, view_geartrain_side.png, view_geartrain_top.png
-DONE 13:47:34
+DONE 14:03:53

@@ -25,6 +25,7 @@ pip install cadquery-ocp==8.0.1.1 trimesh embreex python-fcl pillow numpy scipy
 | `build_ocp.py` | 操作列を実行し、設計フレーム D でアセンブリを組む (`work/dmD`) |
 | `verify.py` | 干渉、カメラ視野、手首スイープの各関数 |
 | `verify_all.py` | 上の 3 つを通しで実行 (J6 の端を 1° 刻み)。数十分かかる |
+| `verify_quick.py` | LINK_J7 の外形を変えたときの再確認 (干渉 + LINK 単体のスイープ) |
 | `check_left.py` | 左腕 2 構成のはめあいとカメラ視野 |
 | `export_inputs.py` | Fusion スクリプトの入力 `src/*.step` を書き出す |
 | `export_recipe.py` | `src/recipe.json` (各操作後の参照体積つき) と `src/REF_new_parts_offline.step` を書き出す |
