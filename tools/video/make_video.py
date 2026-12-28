@@ -174,7 +174,7 @@ def finish(img, overlay):
 # ----------------------------------------------------------------------------------------------- overlay
 
 
-def make_overlay(step, title, detail, legend=True):
+def make_overlay(step, title, detail, legend=True, hot_label='いま締めるねじ'):
     im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     d.rectangle([0, H - 132, W, H], fill=(255, 255, 255, 232))
@@ -192,7 +192,7 @@ def make_overlay(step, title, detail, legend=True):
     d.text((x, H - 115), title, font=fb, fill=(24, 27, 33, 255))
     d.text((x, H - 58), detail, font=fr, fill=(62, 68, 80, 255))
     if legend:
-        items = [(COL['case'], 'CASE_DM4310'), (COL['hub'], 'MOTOR HUB'), (COL['link'], 'LINK_J7'), (COL['hot'], 'いま締めるねじ')]
+        items = [(COL['case'], 'CASE_DM4310'), (COL['hub'], 'MOTOR HUB'), (COL['link'], 'LINK_J7'), (COL['hot'], hot_label)]
         lx = 28
         for c, t in items:
             d.rounded_rectangle([lx, 24, lx + 18, 42], 4, fill=c + (255,))
@@ -238,9 +238,12 @@ def scene_list(P):
     S.append(dict(name='case', dur=7.4, cam=dict(center=(-10, 22, 86), width=200, az=18, el=66), static=('MOTOR', 'HUB') + RB,
                   moves=[(('CASE_DM',) + CASE_INS, 85 * up, 0.3, 1.9, False), (SBS, 60 * up, 2.4, 3.8, True)],
                   step='2', title='CASE → モータのステータ（前側 2 本）', detail='CASE の床を内側から CBSTNR3-8 ×2。ねじ込み 4.0 mm'))
-    S.append(dict(name='gear', dur=6.0, cam=dict(center=(-12, 14, 78), width=185, az=-50, el=50), static=('MOTOR', 'HUB', 'CASE_DM') + RB + CASE_INS + SBS,
-                  moves=[(('GEAR3', 'KEY3'), 70 * up, 0.3, 2.0, False)],
-                  step='3', title='追加ギア → ハブの軸', detail='回転は KEG3-8 キー、止めねじ M4 は CASE 後ろの穴から'))
+    # the key sits on the hub shaft at radius 4 in direction (-0.833, 0, 0.553): it goes in first, sideways, then the gear slides over it
+    key_in = 26 * np.array([-0.833, 0, 0.553]) + 12 * up
+    S.append(dict(name='gear', dur=9.6, cam=dict(center=(-17, 15, 70), width=118, az=-62, el=52), static=('MOTOR', 'HUB', 'CASE_DM') + RB + CASE_INS + SBS,
+                  moves=[(('KEY3',), key_in, 0.4, 2.0, True), (('GEAR3',), 70 * up, 3.2, 5.0, False)],
+                  xray=dict(t0=6.2, t1=6.9, ghost=('GEAR3',)), hot_label='いま入れるキー',
+                  step='3', title='追加ギア → ハブの軸', detail='先に KEG3-8 キーを軸の溝へ → ギアの溝を合わせて差す。止めねじ M4 は後ろの穴から'))
     placed = ('MOTOR', 'HUB', 'CASE_DM', 'GEAR3', 'KEY3') + RB + CASE_INS + SBS
     S.append(dict(name='fingers', dur=6.4, cam=dict(center=(0, 22, 100), width=300, az=-50, el=42), static=placed,
                   moves=[(fingers, 95 * up, 0.3, 2.2, False)],
@@ -275,7 +278,7 @@ def caster_for(P, keys, hot=(), offset=None):
 def scene_frames(P, sc, only=None):
     """Yield (frame_index, uint8 frame). only: iterable of times (s) -> render just those frames."""
     n = int(round(sc['dur'] * FPS))
-    overlay = make_overlay(sc['step'], sc['title'], sc['detail'])
+    overlay = make_overlay(sc['step'], sc['title'], sc['detail'], hot_label=sc.get('hot_label', 'いま締めるねじ'))
     cam_spec = sc['cam']
     orbit = isinstance(cam_spec['az'], tuple)
     hot_all = tuple(k for mv in sc['moves'] if mv[4] for k in mv[0])
@@ -348,6 +351,11 @@ if __name__ == '__main__':
                 for i, fr in scene_frames(P, sc, only=times):
                     Image.fromarray(fr).save(HERE + '/stills/s%02d_f%03d.jpg' % (idx, i), quality=90)
                 print('stills', idx, sc['name'], flush=True)
+        elif mode == 'at':                                         # at <scene> t1 t2 ..  -> stills at those times
+            os.makedirs(HERE + '/stills', exist_ok=True)
+            idx = int(sys.argv[2])
+            for i, fr in scene_frames(P, S[idx], only=[float(a) for a in sys.argv[3:]]):
+                Image.fromarray(fr).save(HERE + '/stills/s%02d_f%03d.jpg' % (idx, i), quality=90)
         elif mode == 'scenes':
             for a in sys.argv[2:]:
                 render_scene(P, int(a), S[int(a)])
