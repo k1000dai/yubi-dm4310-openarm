@@ -16,11 +16,14 @@ P = dict(
     Mx=-15.9, Mz=98.5 - 29.986,
     y_bot=6.5, y_floor=10.5, y_case_top=28.5,
     y_rotor=7.5, y_hub_top=12.0,
-    y_link0=29.0, t_link=6.5, r_link=29.0, r_link_fillet=2.0, r_dogbone=1.6, z_tongue_end=-15.8, r_cbore_stator=3.25,
+    # hub (rev D): bolt heads sit on a turned step instead of six pockets; closed keyway to JIS depth, clear of the shoulder
+    hub_step=1.0, r_hub_boss=9.0, y_seat_top=27.7, y_tip_top=33.3,
+    key_len=8.0, key_slot_len=8.2, key_t1=1.8, y_key_slot0=18.0,
+    y_link0=29.0, t_link=6.5, r_link=29.0, r_link_fillet=2.0, r_dogbone=1.6, z_tongue_end=-15.8, r_cbore_stator=3.25, r_relief_through=3.5,
     r_motor=28.5, r_well_lo=18.5, r_well_hi=16.6, y_well_cham0=17.6, y_well_cham1=19.5,
     bolt_ang0=56.5, rotor_ang0=26.5, gear_phase=33.5, gear_drop=1.5,
     neck_hw=7.475, neck_len=41.0,
-    z_case_rear=78.5, z_up_rear=78.33, z_ear=73.23, x_ear=-23.67,
+    z_case_rear=78.5, z_up_rear=78.33, z_ear=73.23, x_ear=-23.67, x_ear_out=-33.8,
 )
 M = (P["Mx"], P["Mz"])
 Rr = (P["Rx"], P["Sz"])
@@ -52,6 +55,18 @@ def cy(op, x, z, r, y0, y1, note=""):
     return {"op": op, "kind": "cyl_y", "x": x, "z": z, "r": r, "y0": y0, "y1": y1, "note": note}
 
 
+def slot_quad(cx, cz, ux, uz, half, length):
+    """Rectangle of half-width `half` running `length` from (cx, cz) along the unit vector (ux, uz)."""
+    nx, nz = -uz, ux
+    return [[cx + nx * half, cz + nz * half], [cx + ux * length + nx * half, cz + uz * length + nz * half],
+            [cx + ux * length - nx * half, cz + uz * length - nz * half], [cx - nx * half, cz - nz * half]]
+
+
+def key_slot_y():
+    """(y of the lower end-radius centre, y of the upper end-radius centre) of the closed keyway."""
+    return P["y_key_slot0"] + 1.5, P["y_key_slot0"] + P["key_slot_len"] - 1.5
+
+
 def build_recipe():
     p = P
     sb = stator_bolts()
@@ -75,20 +90,23 @@ def build_recipe():
     case.append({"op": "cut", "kind": "cyl_z", "x": M[0], "y": 850.5 - 833.0 - p["gear_drop"], "r": 2.3, "z0": M[1] - p["r_motor"] - 0.1, "z1": M[1] - p["r_well_lo"] + 0.2, "note": "set-screw access for the 3rd gear"})
 
     y0, yf = p["y_rotor"], p["y_hub_top"]
-    y8 = 862.0 - 833.0 - p["gear_drop"] - 0.3
+    yr = yf - p["hub_step"]                 # bolt-head seat = top of the flange ring
+    y8 = p["y_seat_top"]
     hub = [
-        dict(cy("new", M[0], M[1], 17.0, y0, yf, "flange dia34 on the rotor")),
+        dict(cy("new", M[0], M[1], 17.0, y0, yr, "flange dia34 x 3.5 on the rotor (bolt heads sit on it)")),
+        cy("join", M[0], M[1], p["r_hub_boss"], yr, yf, "turned boss dia18 x 1: the gear rests on it, clear of the bolt heads"),
         cy("join", M[0], M[1], 4.0, yf, y8, "dia8 gear seat"),
-        cy("join", M[0], M[1], 2.5, y8, y8 + 6.1, "dia5 tip for the outboard bearing"),
+        cy("join", M[0], M[1], 2.5, y8, p["y_tip_top"], "dia5 tip for the outboard bearing"),
     ]
     for (x, z) in hub_bolts_design():
-        hub.append(cy("cut", x, z, 1.7, y0 - 0.1, yf + 0.1, "M3 clearance, PCD27"))
-        hub.append(cy("cut", x, z, 3.25, yf - 1.0, yf + 0.1, "head recess for CBSTNR3"))
+        hub.append(cy("cut", x, z, 1.7, y0 - 0.1, yr + 0.1, "M3 clearance, PCD27"))
     for a in (30.0, 150.0):
-        hub.append(cy("cut", M[0] + 12.15 * math.cos(math.radians(a)), M[1] + 12.15 * math.sin(math.radians(a)), 2.0, y0 - 0.1, yf + 0.1, "dia4 dowel, PCD24.3"))
-    yk = 854.5 - 833.0 - p["gear_drop"] + 1.5
-    hub.append({"op": "cut", "kind": "rect_y", "x0": M[0] - 4.2, "z0": M[1] - 1.5, "x1": M[0] - 2.4, "z1": M[1] + 1.5, "y0": yk, "y1": y8 + 0.1, "note": "key slot 3 wide (KEG3-8)"})
-    hub.append({"op": "cut", "kind": "cyl_x", "y": yk, "z": M[1], "r": 1.5, "x0": M[0] - 4.2, "x1": M[0] - 2.4, "note": "key slot end radius"})
+        hub.append(cy("cut", M[0] + 12.15 * math.cos(math.radians(a)), M[1] + 12.15 * math.sin(math.radians(a)), 2.0, y0 - 0.1, yr + 0.1, "dia4 dowel, PCD24.3"))
+    ya, yb_ = key_slot_y()
+    xk0, xk1 = M[0] - 4.2, M[0] - (4.0 - p["key_t1"])
+    hub.append({"op": "cut", "kind": "rect_y", "x0": xk0, "z0": M[1] - 1.5, "x1": xk1, "z1": M[1] + 1.5, "y0": ya, "y1": yb_, "note": "closed keyway 3 wide, 1.8 deep (KEG3-8)"})
+    hub.append({"op": "cut", "kind": "cyl_x", "y": ya, "z": M[1], "r": 1.5, "x0": xk0, "x1": xk1, "note": "keyway end radius (flange side)"})
+    hub.append({"op": "cut", "kind": "cyl_x", "y": yb_, "z": M[1], "r": 1.5, "x0": xk0, "x1": xk1, "note": "keyway end radius (tip side), stops short of the shoulder"})
 
     l0, l1 = p["y_link0"], p["y_link0"] + p["t_link"]
     hw, nl = p["neck_hw"], p["neck_len"]
@@ -108,17 +126,25 @@ def build_recipe():
         t2 = (M[0] + (cx - M[0]) * R / (R + rf), M[1] + (cz - M[1]) * R / (R + rf))
         link.append({"op": "join", "kind": "poly_y", "pts": [list(p0), list(t1), [cx, cz], list(t2)], "y0": l0, "y1": l1, "note": "corner filler, tongue to disc"})
         link.append(cy("cut", cx, cz, rf, l0 - 0.1, l1 + 0.1, "inside corner fillet R%g" % rf))
-    link.append({"op": "cut", "kind": "rect_y", "x0": -80.0, "z0": p["z_ear"], "x1": p["x_ear"], "z1": 140.0, "y0": l0 - 1, "y1": l1 + 1, "note": "notch for the UPPER PLATE rear ear"})
-    link.append(cy("cut", p["x_ear"], p["z_ear"], p["r_dogbone"], l0 - 0.1, l1 + 0.1, "corner relief (dog-bone) so the milled notch clears the ear corner"))
+    # the ear of the UPPER PLATE spans X -33.5..-23.4 only: the notch is just that wide, so bolt B3 keeps solid material on its front side
+    link.append({"op": "cut", "kind": "rect_y", "x0": p["x_ear_out"], "z0": p["z_ear"], "x1": p["x_ear"], "z1": 140.0, "y0": l0 - 1, "y1": l1 + 1, "note": "notch for the UPPER PLATE rear ear (0.3 clear on each side)"})
+    link.append(cy("cut", p["x_ear_out"] + p["r_dogbone"], p["z_ear"], p["r_dogbone"], l0 - 0.1, l1 + 0.1, "corner relief (T-bone), outer corner of the notch"))
+    link.append(cy("cut", p["x_ear"] - p["r_dogbone"], p["z_ear"], p["r_dogbone"], l0 - 0.1, l1 + 0.1, "corner relief (T-bone, away from the bearing pocket), inner corner of the notch"))
     for dz in (-10.0, 0.0, 10.0):
         link.append(cy("cut", 0.0, dz, 1.7, l0 - 0.1, l1 + 0.1, "joint_B bolt (CBE3-10)"))
         link.append(cy("cut", 0.0, dz, 3.25, l1 - 3.5, l1 + 0.1, "counterbore"))
     link.append(cy("cut", 0.0, 0.0, 4.03, l0 - 0.1, l0 + 1.15, "spigot recess dia8 x 1"))
-    for (x, z) in sb[2:]:
-        link.append(cy("cut", x, z, 1.7, l0 - 0.1, l1 + 0.1, "stator bolt (CBE3-30)"))
-        link.append(cy("cut", x, z, p["r_cbore_stator"], l1 - 3.3, l1 + 0.1, "counterbore"))
+    rc_ = p["r_cbore_stator"]
+    for i, (x, z) in enumerate(sb[2:], start=3):
+        link.append(cy("cut", x, z, 1.7, l0 - 0.1, l1 + 0.1, "stator bolt B%d (CBE3-30)" % i))
+        link.append(cy("cut", x, z, rc_, l1 - 3.3, l1 + 0.1, "counterbore"))
+        if i == 5:
+            continue                        # B5 sits over the tongue root: plenty of material all round
+        # B3, B4, B6 are 4 mm from the rim: open the counterbore to the rim instead of leaving a 0.75 mm wall
+        ux, uz = (x - M[0]) / 25.0, (z - M[1]) / 25.0
+        link.append({"op": "cut", "kind": "poly_y", "pts": slot_quad(x, z, ux, uz, rc_, p["r_link"] - 25.0 + 2.0), "y0": l1 - 3.3, "y1": l1 + 0.1, "note": "counterbore B%d opened to the rim" % i})
     link.append(cy("cut", M[0], M[1], 6.5, l0 - 0.1, l0 + 5.0, "outboard bearing pocket dia13 x 5 (MTA05-13ZZ)"))
-    link.append(cy("cut", M[0], M[1], 3.5, l0 + 4.9, l0 + 5.4, "inner race relief"))
+    link.append(cy("cut", M[0], M[1], p["r_relief_through"], l0 + 4.9, l1 + 0.1, "inner race relief, through (also lets the bearing be pushed out)"))
     return {"CASE_DM4310": case, "MOTOR HUB_DM4310": hub, "LINK_J7": link}
 
 

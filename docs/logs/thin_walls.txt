@@ -1,0 +1,12 @@
+MOTOR HUB_DM4310: 2 spot(s) thinner than 1.60 mm
+   1.23 mm at X -18.8 Y 19.9 Z 70.0  (about 3.4 mm2)
+   1.23 mm at X -18.8 Y 24.5 Z 70.0  (about 4.3 mm2)
+LINK_J7: 8 spot(s) thinner than 1.60 mm
+   1.50 mm at X -16.4 Y 34.0 Z 62.3  (about 39.3 mm2)
+   1.50 mm at X -18.5 Y 34.0 Z 65.8  (about 32.2 mm2)
+   1.50 mm at X -19.2 Y 34.0 Z 70.4  (about 48.4 mm2)
+   1.50 mm at X -10.3 Y 34.0 Z 65.8  (about 23.8 mm2)
+   1.50 mm at X -10.1 Y 34.0 Z 70.8  (about 17.1 mm2)
+   1.50 mm at X -19.5 Y 34.0 Z 67.4  (about 26.4 mm2)
+   1.50 mm at X -20.5 Y 34.0 Z 72.8  (about 0.3 mm2)
+   1.50 mm at X -12.8 Y 34.0 Z 73.9  (about 0.2 mm2)

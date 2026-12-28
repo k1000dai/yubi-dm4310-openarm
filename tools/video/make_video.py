@@ -27,7 +27,7 @@ def build_mesh_cache():
     parts = V.load_parts()
     meta, arrs = [], {}
     for i, p in enumerate(parts):
-        small = p['name'].startswith(('CB', 'SB-', 'KEG', 'WSS', 'JP'))
+        small = p['name'].startswith(('CB', 'SB-', 'KEG', 'KES', 'WSS', 'JP'))
         Vv, Ff = C.mesh(p['shape'], 0.05 if small else 0.12, 0.3)
         arrs['V%d' % i] = np.asarray(Vv, np.float64)
         arrs['F%d' % i] = np.asarray(Ff, np.int64)
@@ -66,7 +66,7 @@ def base_color(p):
     if g.startswith('ctx'): return COL['arm']
     if n.startswith('GEAKB'): return COL['gear']
     if n.startswith(('MTA', 'WSS')): return COL['brg']
-    if n.startswith(('CB', 'SB-', 'KEG')): return COL['bolt']
+    if n.startswith(('CB', 'SB-', 'KEG', 'KES')): return COL['bolt']
     if n.startswith('SSFR'): return COL['shaft']
     if n.startswith(('PAD', 'RUBBER')): return COL['pad']
     if n.startswith('USB CAMERA'): return COL['cam']

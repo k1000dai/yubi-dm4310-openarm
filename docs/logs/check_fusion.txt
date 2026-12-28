@@ -1,0 +1,16 @@
+== single-part STEP exports from Fusion vs offline reference ==
+CASE_DM4310.step vol fusion 36590.21 ref 36590.04 symdiff 0.000 mm3 bbox [-44.4    6.5   40.01  33.5   29.   114.5 ]
+MOTOR_HUB_DM4310.step vol fusion 4013.88 ref 4013.88 symdiff 0.000 mm3 bbox [-32.9    7.5   51.51   1.1   33.3   85.51]
+LINK_J7.step vol fusion 15886.49 ref 15886.49 symdiff 0.000 mm3 bbox [-44.9   29.   -15.8   13.1   35.5   78.33]
+CASE_DM4310_L.step vol fusion 36590.21 symdiff vs mirrored reference 0.000 mm3
+LINK_J7_L.step vol fusion 15886.49 symdiff vs mirrored reference 0.000 mm3
+== assembly STEP ==
+instances 131
+  in-assembly MOTOR HUB_DM4310 symdiff vs offline placed part 0.000 mm3
+  in-assembly CASE_DM4310 symdiff vs offline placed part 0.000 mm3
+  in-assembly LINK_J7 symdiff vs offline placed part 0.000 mm3
+CASE_DM4310.stl bounds [-44.4    6.5   40.01  33.5   29.   114.5 ] vol 36595.53 watertight True
+LINK_J7.stl bounds [-44.9   29.   -15.8   13.1   35.5   78.33] vol 15889.14 watertight True
+CASE_DM4310_L.stl bounds [-33.5    6.5   40.01  44.4   29.   114.5 ] vol 36595.53 watertight True
+LINK_J7_L.stl bounds [-13.1   29.   -15.8   44.9   35.5   78.33] vol 15889.14 watertight True
+MOTOR_HUB_DM4310.stl bounds [-32.9    7.5   51.52   1.09  33.3   85.51] vol 4010.34 watertight True

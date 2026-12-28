@@ -109,9 +109,16 @@ def build(verbose=True):
     parts.append(dict(name="WSSAB10-5-1", key="WSH_R", group="std_added", shape=C.translate(yubiD("NAUO6"), *dR)))
     dM = (M[0] - P["Rx"], 0.0, M[1] - P["Sz"])
     g3 = C.rotate_y(C.translate(yubiD("NAUO8"), dM[0], -P["gear_drop"], dM[2]), M[0], M[1], P["gear_phase"])
-    k3 = C.rotate_y(C.translate(yubiD("NAUO63"), dM[0], -P["gear_drop"], dM[2]), M[0], M[1], P["gear_phase"])
+    # 3rd-gear key: KES3-8 (both ends round) lying on the floor of the closed keyway, centred in it.
+    # JIS depth 1.8 in the shaft leaves 0.2 under the roof of the gear keyway.
+    ky0 = P["y_key_slot0"] + (P["key_slot_len"] - P["key_len"]) / 2
+    kx1 = M[0] - (4.0 - P["key_t1"]); kx0 = kx1 - 3.0
+    k3 = C.box(kx0, ky0 + 1.5, M[1] - 1.5, kx1, ky0 + P["key_len"] - 1.5, M[1] + 1.5)
+    for yc in (ky0 + 1.5, ky0 + P["key_len"] - 1.5):
+        k3 = C.fuse(k3, C.cyl_axis((kx0, yc, M[1]), (1, 0, 0), 1.5, 3.0))
+    k3 = C.rotate_y(C.clean(k3), M[0], M[1], P["gear_phase"])
     parts.append(dict(name="GEAKB1.0-30-6-B-8N-QFC17-M3-LL", key="GEAR3", group="std_added", shape=g3))
-    parts.append(dict(name="KEG3-8", key="KEY3", group="std_added", shape=k3))
+    parts.append(dict(name="KES3-8", key="KEY3", group="std_added", shape=k3))
     yb = P["y_link0"]
     parts.append(dict(name="MTA05-13ZZ DBS", key="BRG_HUB", group="std_added", shape=C.translate(yubiD("NAUO16"), dM[0], yb - (867.6 - 833.0), dM[2])))
     parts.append(dict(name="WSSAB10-5-1", key="WSH_HUB", group="std_added", shape=C.translate(yubiD("NAUO19"), dM[0], (yb - 1.0) - (866.5 - 833.0), dM[2])))
