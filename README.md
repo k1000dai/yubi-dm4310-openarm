@@ -10,6 +10,29 @@ Toyota の [YUBI グリッパー](https://github.com/Toyota/yubi-hw) を、Dynam
 |---|---|
 | ![top](out/view_assy_top.png) | ![geartrain](out/view_geartrain_top.png) |
 
+## 動画: バラして組み直す手順
+
+[![分解と組立の手順](docs/images/fastening_preview.gif)](docs/fastening.mp4)
+
+約 1 分 40 秒。前半で OpenArm の純正グリッパーと元の YUBI をバラし (5 手順)、後半で新しい部品と流用部品で組み上げる (7 手順)。右の部品リストで、その手順に使う部品が光る。上は軽くしたプレビュー (GIF)。元の 1280×720 の動画は [docs/fastening.mp4](docs/fastening.mp4)。文章版は [docs/ASSEMBLY.md](docs/ASSEMBLY.md)。
+
+## データ (STEP / STL)
+
+製作する 3 部品。STEP は切削の見積もり・発注用、STL は 3D プリント用。座標系は設計フレーム (原点 = 手首中心、mm)。
+
+| 部品 | 製法 | 右腕用 (左腕にもそのまま付く) | 左右対称にしたい場合の左腕用 |
+|---|---|---|---|
+| CASE_DM4310 | 3D プリント | [STL](out/CASE_DM4310.stl) · [STEP](out/CASE_DM4310.step) | [STL](out/CASE_DM4310_L.stl) · [STEP](out/CASE_DM4310_L.step) |
+| MOTOR HUB_DM4310 | 切削 (鋼) | [STEP](out/MOTOR_HUB_DM4310.step) · [STL](out/MOTOR_HUB_DM4310.stl) | 共通 |
+| LINK_J7 | 切削 (アルミ t6.5) | [STEP](out/LINK_J7.step) · [STL](out/LINK_J7.stl) | [STEP](out/LINK_J7_L.step) · [STL](out/LINK_J7_L.stl) |
+
+全体:
+
+- [アセンブリ STEP](out/YUBI_Gripper_DM-J4310_OpenArm2_assembly.step) — 新規 3 部品、流用する YUBI 部品、追加の規格品、モータ、OpenArm 手首 (参照用)
+- [Fusion アーカイブ (.f3d)](out/YUBI_Gripper_DM-J4310_OpenArm2.f3d) — 3 部品がタイムラインフィーチャとして入っている
+
+切削 2 点は STEP だけでは足りず、はめあいの公差を発注時に指定する (ハブの Ø8・Ø5 は g6、Ø4 穴は H7、LINK のベアリング穴 Ø13 は H7、タング幅 14.95 は 0/−0.1)。meviy で発行した型番と見積もりは [docs/QUOTES.md](docs/QUOTES.md)。
+
 ## 何を変えたか
 
 | | 元の YUBI | この設計 |
@@ -24,7 +47,7 @@ Toyota の [YUBI グリッパー](https://github.com/Toyota/yubi-hw) を、Dynam
 | 部品 | 製法 | 内容 |
 |---|---|---|
 | `CASE_DM4310` | 3D プリント | 元の CASE + モータハウジング |
-| `MOTOR HUB_DM4310` | アルミ切削 | ロータ → Ø8 軸 (追加ギア) |
+| `MOTOR HUB_DM4310` | 切削 (鋼 S45C を推奨) | ロータ → Ø8 軸 (追加ギア) |
 | `LINK_J7` | アルミ切削 t6.5 | まっすぐなタング + 円板。J7 とモータ / CASE をつなぐ |
 
 ## 検証の要点
@@ -46,8 +69,8 @@ Toyota の [YUBI グリッパー](https://github.com/Toyota/yubi-hw) を、Dynam
 ## ドキュメント
 
 - [docs/ORDER_LIST.md](docs/ORDER_LIST.md) — 既存の YUBI と OpenArm を持っている場合の追加発注リスト ([CSV](docs/order_misumi.csv))
-- [docs/QUOTES.md](docs/QUOTES.md) — 製作部品の見積もり (JLCCNC / JLC3DP、2026-12-26)
-- [docs/ASSEMBLY.md](docs/ASSEMBLY.md) — 組立手順と締結一覧 ([動画](docs/fastening.mp4))
+- [docs/QUOTES.md](docs/QUOTES.md) — 製作部品の見積もり (meviy と JLCCNC の比較、JLC3DP)
+- [docs/ASSEMBLY.md](docs/ASSEMBLY.md) — 分解・組立手順と締結一覧 ([動画](docs/fastening.mp4))
 - [docs/DESIGN.md](docs/DESIGN.md) — 座標系、寸法、インターフェース、各部品の穴位置
 - [docs/VERIFICATION.md](docs/VERIFICATION.md) — 検証方法と結果
 
